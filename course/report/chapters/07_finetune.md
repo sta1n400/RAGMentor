@@ -1,19 +1,19 @@
 # 7 LoRA 微调对照
 
-**负责人：P4　页数预算：1 页　状态：待写**
+用固定版本的 Qwen2.5-3B-Instruct 做 QLoRA。试跑从冻结训练划分取 128 条样本，从独立验证划分取 32 条，采用 4 位 NF4 底座、LoRA rank 8、BF16、512 token 截断、学习率 1e−4 做 10 次优化器更新。LoRA 可训练参数为 14,966,784，占模型参数的 0.483%。[试跑配置](../../analysis/optimization/p4-trial/train_config.json)
 
-必须包含：
+在 RTX 4060 Laptop 上完成了 10 步并导出适配器。训练器记录的平均训练损失为 1.0676，32 条验证样本的损失为 1.5894。训练损失随小批次波动，单个验证点只能用于确认试跑流程。全量配置已生成，包含独立的 9,086 条训练样本和 1,023 条验证样本，全量训练尚未执行。[训练曲线](../../analysis/optimization/p4-trial/training_loss.png) · [训练日志](../../analysis/optimization/p4-trial/trainer_log.jsonl)
 
-1. 训练数据：`eval/train_sft.jsonl` 9086 条 Alpaca 格式样本，验证集 1023 条。
-2. 方案：LLaMA-Factory QLoRA 微调 Qwen2.5-3B，超参数与显存占用。
-3. 微调前后对照表：同一测试集、同一评测口径下的 EM / 字符 F1。
-4. 与 RAG 的关系：微调解决的是「抽取格式与领域适应」，RAG 解决的是「知识覆盖」，
-   两者是否互补需用实验回答。
-5. 若训练受阻：提交试跑记录、报错原文、根因分析与替代方案，按失败分析计分。
+复跑中修复了 CUDA 下载中断、PyArrow 与 NumPy 的版本冲突及 Windows 中文路径的 JSON 编码问题。配对评测为每题只构造一次提示词，底座和适配器均用同一片段、提示词与解码设置，输出同题分数差值。[微调与复跑说明](../../OPTIMIZATION.md#p4-qlora)
 
-数据侧支撑（已完成）：训练集与测试集在来源 ID、标题、正文、文档组、问题五个层面
-零重叠，详见第 3.6 节与 `course/analysis/leakage_report.json`。
+## 同题配对试跑
 
-已生成试跑和全量两套配置。底座为固定提交的 Qwen2.5-3B-Instruct，采用 NF4 量化配置、LoRA rank 8、学习率 1e−4，试跑限定 10 步。试跑数据和全量数据都从训练与验证划分生成，配对评测从公开 dev 中排除 50 道标定题。评测每题只构造一次提示词，两个模型复用该提示词，并记录提示词哈希和检索片段 ID。
+从 50 道公开 dev 冒烟题按冻结顺序取前 10 道。底座与适配器均用同一个固定 Top1 片段以及温度 0 的生成设置。
 
-本机首次 CUDA PyTorch 轮子下载返回 `ReadTimeoutError`，断点下载遇到 TLS 连接提前关闭，训练入口的实际试跑返回 `ModuleNotFoundError: No module named 'llamafactory'`。两份配置与数据生成均已验证。训练曲线和微调前后分数以产生适配器并完成配对评测为准。[复跑与故障处置](../../OPTIMIZATION.md#p4-qlora)
+| 模型 | 题数 | EM | 字符 F1 |
+|---|---:|---:|---:|
+| 原始底座（4 位） | 10 | 50.00% | 78.70% |
+| 底座与试跑 LoRA 适配器 | 10 | 60.00% | 89.10% |
+| 微调后减微调前 | 10 | +10.00 个百分点 | +10.41 个百分点 |
+
+该结果只反映 10 题的流程验证和样本内差异。完整微调效果仍需独立留出集和全量训练结果支持。[逐题答案及提示词哈希](../../analysis/optimization/p4-trial/paired.jsonl) · [配对评分汇总](../../analysis/optimization/p4-trial/paired-summary.json)

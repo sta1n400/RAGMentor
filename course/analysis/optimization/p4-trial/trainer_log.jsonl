@@ -1,0 +1,12 @@
+{"current_steps": 1, "total_steps": 10, "loss": 2.0605, "lr": 0.0, "epoch": 0.03125, "percentage": 10.0, "elapsed_time": "0:00:07", "remaining_time": "0:01:07"}
+{"current_steps": 2, "total_steps": 10, "loss": 0.8125, "lr": 0.0001, "epoch": 0.0625, "percentage": 20.0, "elapsed_time": "0:00:13", "remaining_time": "0:00:52"}
+{"current_steps": 3, "total_steps": 10, "loss": 0.0642, "lr": 9.698463103929542e-05, "epoch": 0.09375, "percentage": 30.0, "elapsed_time": "0:00:18", "remaining_time": "0:00:44"}
+{"current_steps": 4, "total_steps": 10, "loss": 0.0657, "lr": 8.83022221559489e-05, "epoch": 0.125, "percentage": 40.0, "elapsed_time": "0:00:24", "remaining_time": "0:00:36"}
+{"current_steps": 5, "total_steps": 10, "loss": 0.8555, "lr": 7.500000000000001e-05, "epoch": 0.15625, "percentage": 50.0, "elapsed_time": "0:00:30", "remaining_time": "0:00:30"}
+{"current_steps": 6, "total_steps": 10, "loss": 0.6199, "lr": 5.868240888334653e-05, "epoch": 0.1875, "percentage": 60.0, "elapsed_time": "0:00:36", "remaining_time": "0:00:24"}
+{"current_steps": 7, "total_steps": 10, "loss": 1.3206, "lr": 4.131759111665349e-05, "epoch": 0.21875, "percentage": 70.0, "elapsed_time": "0:00:41", "remaining_time": "0:00:17"}
+{"current_steps": 8, "total_steps": 10, "loss": 1.2843, "lr": 2.500000000000001e-05, "epoch": 0.25, "percentage": 80.0, "elapsed_time": "0:00:47", "remaining_time": "0:00:11"}
+{"current_steps": 9, "total_steps": 10, "loss": 0.4355, "lr": 1.1697777844051105e-05, "epoch": 0.28125, "percentage": 90.0, "elapsed_time": "0:00:53", "remaining_time": "0:00:05"}
+{"current_steps": 10, "total_steps": 10, "loss": 3.1574, "lr": 3.0153689607045845e-06, "epoch": 0.3125, "percentage": 100.0, "elapsed_time": "0:00:58", "remaining_time": "0:00:00"}
+{"current_steps": 10, "total_steps": 10, "eval_loss": 1.5893778800964355, "epoch": 0.3125, "percentage": 100.0, "elapsed_time": "0:01:11", "remaining_time": "0:00:00"}
+{"current_steps": 10, "total_steps": 10, "epoch": 0.3125, "percentage": 100.0, "elapsed_time": "0:01:12", "remaining_time": "0:00:00"}

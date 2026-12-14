@@ -1,0 +1,30 @@
+{
+  "base": {
+    "total_questions": 10,
+    "prediction_records": 10,
+    "missing_predictions": 0,
+    "exact_match_percent": 50.0,
+    "character_f1_percent": 78.69788106630213,
+    "retrieval_hit_at_k_percent": 100.0,
+    "top_k": 1,
+    "metric_note": "Project-level normalized EM and character-overlap F1; not the official CMRC scorer or leaderboard.",
+    "normalization": "Unicode NFKC, casefold, whitespace/quote removal and terminal sentence punctuation removal; numeric separators and mathematical symbols are preserved"
+  },
+  "lora": {
+    "total_questions": 10,
+    "prediction_records": 10,
+    "missing_predictions": 0,
+    "exact_match_percent": 60.0,
+    "character_f1_percent": 89.10389610389612,
+    "retrieval_hit_at_k_percent": 100.0,
+    "top_k": 1,
+    "metric_note": "Project-level normalized EM and character-overlap F1; not the official CMRC scorer or leaderboard.",
+    "normalization": "Unicode NFKC, casefold, whitespace/quote removal and terminal sentence punctuation removal; numeric separators and mathematical symbols are preserved"
+  },
+  "test_set": "smoke",
+  "knowledge": "smoke",
+  "lora_minus_base_pp": {
+    "exact_match_percent": 10.0,
+    "character_f1_percent": 10.406015037593988
+  }
+}
