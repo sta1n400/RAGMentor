@@ -1,0 +1,23 @@
+{
+  "name": "hybrid_chunk800",
+  "signature": "9ea311bc727b7a4f",
+  "config": {
+    "retrieval": "hybrid",
+    "rewrite_modes": [],
+    "rerank": false,
+    "top_k": 4,
+    "candidates": 12,
+    "chunk_size": 800,
+    "overlap": 160,
+    "max_tokens": 64,
+    "temperature": 0.1,
+    "context_ratio": 0.0,
+    "rrf_k": 60
+  },
+  "run": {
+    "dataset": "smoke",
+    "knowledge": "smoke",
+    "data_sha256": "b14ac02f97183a3297e59a1795d36fdff08fb493d0a14923529ee1950d49267b",
+    "question_ids_sha256": "23135cee7ef703e1791b43f9aba0c75507276a65039c3f4ad52e8fd342393337"
+  }
+}

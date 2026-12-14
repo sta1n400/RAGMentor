@@ -1,0 +1,58 @@
+{
+  "no_rag": {
+    "total_questions": 100,
+    "prediction_records": 100,
+    "missing_predictions": 0,
+    "exact_match_percent": 1.0,
+    "character_f1_percent": 8.810794948863759,
+    "retrieval_hit_at_k_percent": 0.0,
+    "top_k": 4,
+    "metric_note": "Project-level normalized EM and character-overlap F1; not the official CMRC scorer or leaderboard.",
+    "normalization": "Unicode NFKC, casefold, whitespace/quote removal and terminal sentence punctuation removal; numeric separators and mathematical symbols are preserved",
+    "complete": true,
+    "mean_latency_seconds": 0.3663699999999998,
+    "mean_context_chunks": null
+  },
+  "hybrid_top1": {
+    "total_questions": 100,
+    "prediction_records": 100,
+    "missing_predictions": 0,
+    "exact_match_percent": 27.0,
+    "character_f1_percent": 65.97215495274766,
+    "retrieval_hit_at_k_percent": 95.0,
+    "top_k": 4,
+    "metric_note": "Project-level normalized EM and character-overlap F1; not the official CMRC scorer or leaderboard.",
+    "normalization": "Unicode NFKC, casefold, whitespace/quote removal and terminal sentence punctuation removal; numeric separators and mathematical symbols are preserved",
+    "complete": true,
+    "mean_latency_seconds": 0.4641000000000002,
+    "mean_context_chunks": 1.0
+  },
+  "hybrid_top4": {
+    "total_questions": 100,
+    "prediction_records": 100,
+    "missing_predictions": 0,
+    "exact_match_percent": 14.0,
+    "character_f1_percent": 58.707151166480216,
+    "retrieval_hit_at_k_percent": 99.0,
+    "top_k": 4,
+    "metric_note": "Project-level normalized EM and character-overlap F1; not the official CMRC scorer or leaderboard.",
+    "normalization": "Unicode NFKC, casefold, whitespace/quote removal and terminal sentence punctuation removal; numeric separators and mathematical symbols are preserved",
+    "complete": true,
+    "mean_latency_seconds": 0.6542600000000003,
+    "mean_context_chunks": 4.0
+  },
+  "hybrid_selected": {
+    "total_questions": 100,
+    "prediction_records": 100,
+    "missing_predictions": 0,
+    "exact_match_percent": 20.0,
+    "character_f1_percent": 62.40612324759668,
+    "retrieval_hit_at_k_percent": 97.0,
+    "top_k": 4,
+    "metric_note": "Project-level normalized EM and character-overlap F1; not the official CMRC scorer or leaderboard.",
+    "normalization": "Unicode NFKC, casefold, whitespace/quote removal and terminal sentence punctuation removal; numeric separators and mathematical symbols are preserved",
+    "complete": true,
+    "mean_latency_seconds": 0.3886500000000001,
+    "mean_context_chunks": 2.18
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "no_rag",
+  "signature": "no-rag-fixed-prompt",
+  "config": null,
+  "run": {
+    "dataset": "holdout",
+    "knowledge": "full",
+    "data_sha256": "b14ac02f97183a3297e59a1795d36fdff08fb493d0a14923529ee1950d49267b",
+    "question_ids_sha256": "25adca903596e7acf4f88e8ab21cb0844fe281335efc475d95a971355ea22751"
+  }
+}

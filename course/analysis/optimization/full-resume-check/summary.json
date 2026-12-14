@@ -1,0 +1,16 @@
+{
+  "no_rag": {
+    "total_questions": 3219,
+    "prediction_records": 4,
+    "missing_predictions": 3215,
+    "exact_match_percent": 0.0,
+    "character_f1_percent": 0.004689139367083414,
+    "retrieval_hit_at_k_percent": 0.0,
+    "top_k": 4,
+    "metric_note": "Project-level normalized EM and character-overlap F1; not the official CMRC scorer or leaderboard.",
+    "normalization": "Unicode NFKC, casefold, whitespace/quote removal and terminal sentence punctuation removal; numeric separators and mathematical symbols are preserved",
+    "complete": false,
+    "mean_latency_seconds": 0.29525,
+    "mean_context_chunks": null
+  }
+}

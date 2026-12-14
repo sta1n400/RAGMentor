@@ -1,5 +1,7 @@
 # RAGMentor P1–P5 安装和复跑
 
+已归档的实测结果和交付状态见[优化实验记录](analysis/optimization/README.md)。
+
 ## 安装并问答
 
 在 Windows PowerShell 中安装 Git、Node.js、Python 3.12，并准备可运行 Vulkan 的 GPU 驱动。课程命令行问答无需安装网页服务的 Node 依赖。
@@ -50,7 +52,7 @@ node course/download_models.mjs
 & $py -X utf8 course/run_experiments.py --knowledge full --test-set holdout --limit 100 --context-ratio 0.94 --run-name holdout100-v2
 ```
 
-P1 的 `summary.json` 记录覆盖量、EM、字符 F1、来源命中、平均延迟和平均上下文块数，每个配置另有 `predictions.jsonl` 与 `config.json`。`complete` 为 `false` 时该行分数包含未作答项，只用于进度核对。完整执行可省略 `--max-new`。同一输出目录只运行一个实例，变更库、题集或配置时更换 `--run-name`。旧版输出可继续用于查阅，新的运行签名需要新的目录。
+P1 的 `summary.json` 记录覆盖量、EM、字符 F1、来源命中、平均延迟和平均上下文块数，每个配置另有 `predictions.jsonl` 与 `config.json`。`complete` 为 `false` 时该行分数包含未作答项，只用于进度核对，`summary.md` 会留空该行分数。完整执行可省略 `--max-new`。同一输出目录只运行一个实例，变更库、题集或配置时更换 `--run-name`。旧版输出可继续用于查阅，新的运行签名需要新的目录。首轮全库索引完成后，后续运行可复用外置目录中的 E5 向量缓存。
 
 P3 的 `holdout` 从完整公开 dev 中排除 50 道标定题。精选策略最多保留四块，筛除低于第一名 RRF 分数 94% 的块。如需额外消融，可以在新运行目录对 `hybrid_top4` 单独修改 `--rrf-k`、`--candidates` 或 `--rewrite` 中的一项。P2 数据许可随上游 CMRC2018 的 CC BY-SA 4.0。
 
@@ -60,7 +62,7 @@ P3 的 `holdout` 从完整公开 dev 中排除 50 道标定题。精选策略最
 
 ```powershell
 python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cu124
-python -m pip install 'llamafactory==0.9.3' 'bitsandbytes==0.46.1' 'transformers==4.51.3'
+python -m pip install 'llamafactory==0.9.3' 'bitsandbytes==0.46.1' 'transformers==4.51.3' 'numpy==1.26.4' 'pyarrow==19.0.1'
 python -X utf8 course/p4_lora.py prepare --assets-dir ../RAGAssets --profile trial --train
 python -X utf8 course/p4_lora.py prepare --assets-dir ../RAGAssets --profile full --train
 ```
@@ -79,7 +81,7 @@ $env:API_PORT='8002'; llamafactory-cli api ../RAGAssets/p4/trial/serve_lora.json
 & $py -X utf8 course/p4_lora.py compare --assets-dir ../RAGAssets --base-port 8001 --adapter-port 8002 --limit 50 --out ../RAGAssets/experiments/p4-paired
 ```
 
-对照使用相同留出题、检索片段、提示词和解码参数。结果中有提示词 SHA256、两份逐题回答及评分差值。
+对照使用相同的题目、检索片段、提示词和解码参数。结果中有提示词 SHA256、两份逐题回答及评分差值。仅验证服务与对照脚本时，可以用 `--test-set smoke --limit 10` 缩短首轮建索引和推理时间。
 
 ## P5 双口径评分与拒答
 

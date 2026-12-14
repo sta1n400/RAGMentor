@@ -1,0 +1,23 @@
+{
+  "name": "hybrid_top1",
+  "signature": "d6c4e3c437ebe640",
+  "config": {
+    "retrieval": "hybrid",
+    "rewrite_modes": [],
+    "rerank": false,
+    "top_k": 1,
+    "candidates": 12,
+    "chunk_size": 400,
+    "overlap": 80,
+    "max_tokens": 64,
+    "temperature": 0.1,
+    "context_ratio": 0.0,
+    "rrf_k": 60
+  },
+  "run": {
+    "dataset": "holdout",
+    "knowledge": "full",
+    "data_sha256": "b14ac02f97183a3297e59a1795d36fdff08fb493d0a14923529ee1950d49267b",
+    "question_ids_sha256": "25adca903596e7acf4f88e8ab21cb0844fe281335efc475d95a971355ea22751"
+  }
+}
