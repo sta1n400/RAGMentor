@@ -5,6 +5,9 @@ AnythingLLM native embedder; prefixes 'query: ' / 'passage: ' per model card.
 """
 
 from pathlib import Path
+import hashlib
+import os
+import tempfile
 
 import numpy as np
 import onnxruntime as ort
@@ -17,9 +20,13 @@ PASSAGE_PREFIX = "passage: "
 class E5Embedder:
     def __init__(self, model_dir):
         model_dir = Path(model_dir)
+        self.model_dir = model_dir
         self.tokenizer = AutoTokenizer.from_pretrained(str(model_dir))
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4
         self.session = ort.InferenceSession(
             str(model_dir / "onnx" / "model_quantized.onnx"),
+            sess_options=options,
             providers=["CPUExecutionProvider"],
         )
         self.input_names = {item.name for item in self.session.get_inputs()}
@@ -51,3 +58,34 @@ class E5Embedder:
 
     def embed_query(self, text):
         return self.embed([text], prefix=QUERY_PREFIX)[0]
+
+    def embed_corpus(self, texts, cache_dir=None):
+        if cache_dir is None:
+            return self.embed(texts)
+        fingerprint = hashlib.sha256(b"multilingual-e5-mean-pool-v1")
+        for relative in ("onnx/model_quantized.onnx", "tokenizer.json", "tokenizer_config.json"):
+            model_file = self.model_dir / relative
+            stat = model_file.stat()
+            fingerprint.update(f"{model_file.resolve()}:{stat.st_size}:{stat.st_mtime_ns}\n".encode())
+        for text in texts:
+            content = text.encode("utf-8")
+            fingerprint.update(len(content).to_bytes(8, "little"))
+            fingerprint.update(content)
+        cache_dir = Path(cache_dir)
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        target = cache_dir / (fingerprint.hexdigest() + ".npy")
+        if target.is_file():
+            matrix = np.load(target, allow_pickle=False)
+            if matrix.shape == (len(texts), 384) and matrix.dtype == np.float32:
+                return matrix
+        matrix = self.embed(texts)
+        with tempfile.NamedTemporaryFile(dir=cache_dir, suffix=".npy", delete=False) as output:
+            temporary = Path(output.name)
+            try:
+                np.save(output, matrix, allow_pickle=False)
+                output.close()
+                os.replace(temporary, target)
+            finally:
+                output.close()
+                temporary.unlink(missing_ok=True)
+        return matrix

@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rag.bm25 import BM25Index, tokenize
 from rag.chunking import chunk_document, chunk_text, parse_knowledge_document
-from rag.fusion import rrf_fuse
+from rag.fusion import rrf_fuse, select_rrf_context
 
 
 class ChunkingTests(unittest.TestCase):
@@ -75,6 +75,13 @@ class BM25Tests(unittest.TestCase):
 
 
 class FusionTests(unittest.TestCase):
+    def test_context_selection_keeps_boundary_and_respects_top_k(self):
+        hits = [{"rrf_score": value} for value in (1.0, 0.94, 0.85, 0.7)]
+        self.assertEqual(select_rrf_context(hits, 3, 0.94), hits[:2])
+        self.assertEqual(select_rrf_context(hits, 1, 0.94), hits[:1])
+        self.assertEqual(select_rrf_context(hits, 3), hits[:3])
+        self.assertEqual(select_rrf_context([], 4, 0.94), [])
+
     def test_rrf_prefers_agreement(self):
         a = {"chunk_id": "a"}
         b = {"chunk_id": "b"}

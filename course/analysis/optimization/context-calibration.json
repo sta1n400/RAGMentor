@@ -1,0 +1,36 @@
+{
+  "questions": 50,
+  "selected_ratio": 0.94,
+  "grid": [
+    {
+      "ratio": 0.0,
+      "evidence_hits": 50,
+      "mean_chunks": 4.0
+    },
+    {
+      "ratio": 0.85,
+      "evidence_hits": 50,
+      "mean_chunks": 3.28
+    },
+    {
+      "ratio": 0.9,
+      "evidence_hits": 50,
+      "mean_chunks": 3.08
+    },
+    {
+      "ratio": 0.94,
+      "evidence_hits": 50,
+      "mean_chunks": 2.26
+    },
+    {
+      "ratio": 0.97,
+      "evidence_hits": 48,
+      "mean_chunks": 1.76
+    },
+    {
+      "ratio": 1.0,
+      "evidence_hits": 48,
+      "mean_chunks": 1.12
+    }
+  ]
+}

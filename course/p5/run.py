@@ -101,9 +101,15 @@ def main():
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--port", type=int, default=8080)
+    policy = parser.add_mutually_exclusive_group()
+    policy.add_argument("--context-ratio", type=float, help="Use selected context instead of fixed Top1")
+    policy.add_argument("--retry-context-ratio", type=float, help="Expand Top1 context after a refusal")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
+    if any(ratio is not None and not 0 < ratio <= 1
+           for ratio in (args.context_ratio, args.retry_context_ratio)):
+        parser.error("Context ratios must be in (0, 1]")
     pipeline_module.LLM_URL = "http://127.0.0.1:{}/v1/chat/completions".format(args.port)
     assets = args.assets
     output = args.out
@@ -124,9 +130,14 @@ def main():
         anchor = normalize(row["anchor"])
         if not anchor or any(anchor in document for document in corpus):
             parser.error("Out-of-library anchor needs review: " + row["question_id"])
-    config = PipelineConfig(temperature=0.0, top_k=1)
+    config = PipelineConfig(
+        temperature=0.0,
+        top_k=4 if args.context_ratio is not None else 1,
+        context_ratio=args.context_ratio or 0.0,
+        retry_context_ratio=args.retry_context_ratio or 0.0,
+    )
     embedder = assets / "runtime/storage/models/MintplexLabs/multilingual-e5-small"
-    pipeline = RagPipeline(knowledge, embedder, config=config)
+    pipeline = RagPipeline(knowledge, embedder, config=config, cache_dir=assets / "runtime/e5-cache")
     by_id = {chunk["chunk_id"]: chunk for chunk in pipeline.chunks}
     manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
     models = json.loads((assets / "models" / "manifest.json").read_text(encoding="utf-8"))

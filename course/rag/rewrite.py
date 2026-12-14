@@ -61,20 +61,20 @@ def _parse_array(text, fallback):
     return [fallback]
 
 
-def rewrite(question, mode, history=""):
+def rewrite(question, mode, history="", generate=_call):
     if mode not in PROMPTS:
         raise ValueError("Unknown rewrite mode: " + mode)
     prompt = PROMPTS[mode].format(question=question, history=history or "无")
-    output = _call(prompt)
+    output = generate(prompt)
     if mode in ("decompose", "diversify"):
         return _parse_array(output, question)
     return [output or question]
 
 
-def expand_queries(question, modes):
+def expand_queries(question, modes, generate=_call):
     queries = [question]
     for mode in modes:
-        for variant in rewrite(question, mode):
+        for variant in rewrite(question, mode, generate=generate):
             if variant not in queries:
                 queries.append(variant)
     return queries

@@ -48,3 +48,12 @@ class VectorIndex:
             if len(results) >= top_k:
                 break
         return results
+
+
+def select_rrf_context(fused, top_k, ratio=0.0):
+    """Retain the top candidates above a fraction of the best RRF score."""
+    selected = fused[:top_k]
+    if not selected or not ratio:
+        return selected
+    minimum_score = selected[0]["rrf_score"] * ratio
+    return [item for item in selected if item["rrf_score"] >= minimum_score]

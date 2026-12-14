@@ -11,8 +11,11 @@ class Reranker:
     def __init__(self, model_dir):
         model_dir = Path(model_dir)
         self.tokenizer = AutoTokenizer.from_pretrained(str(model_dir))
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4
         self.session = ort.InferenceSession(
             str(model_dir / "onnx" / "model_quantized.onnx"),
+            sess_options=options,
             providers=["CPUExecutionProvider"],
         )
         self.input_names = {item.name for item in self.session.get_inputs()}

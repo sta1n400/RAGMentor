@@ -4,6 +4,8 @@
 
 > 上游平台文档见 [README.upstream.md](README.upstream.md)。本仓库的课程代码全部在 [`course/`](course/) 目录。
 
+课程优化版的安装、命令行问答及 P1–P5 复跑见 [运行手册](course/OPTIMIZATION.md)。
+
 ## 架构
 
 ```
@@ -39,10 +41,12 @@ python course\download_reranker.py
 
 # 3. 准备数据（CMRC2018，CC-BY-SA-4.0）
 git clone https://github.com/ymcui/cmrc2018.git ..\RAGAssets\sources\cmrc2018
-python course\prepare_cmrc.py
+git -C ..\RAGAssets\sources\cmrc2018 checkout --detach c0eb1b6ba219847457e6af3180da722bbeb656af
+python course\prepare_cmrc.py --raw-dir ..\RAGAssets\sources\cmrc2018 --output-dir ..\RAGAssets\data\cmrc2018 --source-commit c0eb1b6ba219847457e6af3180da722bbeb656af
 
 # 4. 生成数据库与前端
-$env:DATABASE_URL="file:D:/Litter/Ai/RAGAssets/runtime/storage/anythingllm.db"
+python course\bootstrap.py
+$env:DATABASE_URL = 'file:' + ((Resolve-Path ..\RAGAssets\runtime\storage).Path -replace '\\','/') + '/anythingllm.db'
 node server\node_modules\prisma\build\index.js generate --schema server\prisma\schema.prisma
 node server\node_modules\prisma\build\index.js migrate deploy --schema server\prisma\schema.prisma
 cd frontend; $env:VITE_API_BASE="/api"; yarn build; cd ..
