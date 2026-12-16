@@ -6,6 +6,15 @@
 
 课程优化版的安装、命令行问答及 P1–P5 复跑见 [运行手册](course/OPTIMIZATION.md)。
 
+## 网页问答与 P1–P5 看板
+
+Windows 用户准备好[运行手册](course/OPTIMIZATION.md)中的 Python 依赖、模型、知识库和 llama-server 后，在仓库根目录双击 `网页看板启动.cmd`，或在已安装依赖的环境中运行 `python -X utf8 web_local.py`。启动器使用同级 `../RAGAssets`，自动连接或启动本机模型（18080），打开 http://127.0.0.1:7860 。按 Ctrl+C 退出。
+
+- 默认使用 148 篇知识库和拒答补检。切换 3,251 篇全库后，首次提问需要构建向量缓存，可能耗时数分钟。
+- 实验对比看板读取本地实验目录。P1–P5 报告为已归档结果快照，P4 展示 10 题微调对照，在线推理使用量化基座。
+- 无模型时可运行 `python course/demo/server.py --demo` 预览页面，预览回答来自内置样例。
+- 网页基于 [P6 PR #3](https://github.com/s1mple-less/RAGMentor/pull/3)，全量汇总表来自 [P1 PR #4](https://github.com/s1mple-less/RAGMentor/pull/4)。题目及引用来自 [CMRC2018](https://github.com/ymcui/cmrc2018)（CC BY-SA 4.0）。
+
 ## 架构
 
 ```
